@@ -1,9 +1,10 @@
 ## Getting Started
 
-* [Getting Started with Kingfisher](https://github.com/onevcat/Kingfisher/wiki/Getting-Started-with-Kingfisher)
-    * [Install Kingfisher](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide)
-    * [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet)
-* [API Reference](http://onevcat.github.io/Kingfisher/)
+* [集成Druid](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-with-Druid)
+* [集成HikariCP](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-with-HikariCP)
+* [集成Mybatis-Plus](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-with-MybatisPlus)
+* [集成JNDIs数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-with-Jndi-DataSource)
+* [集成P6spy](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-with-P6spy)
 
 ## Migration Guide
 
