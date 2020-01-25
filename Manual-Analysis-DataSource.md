@@ -1,6 +1,6 @@
 知道了如何动态增减数据源，但不知道如何解析自己数据源，来动态创建一个DataSource。
 
-`com.baomidou.dynamic.datasource.DataSourceCreator`   是一个数据源创建BEAN。其对spring1.x和2.x做了一些适配。
+`com.baomidou.dynamic.datasource.DataSourceCreator`   是一个数据源创建BEAN，对外提供了简便的创建不同类型数据源的需求。
 
 熟悉spring的朋友也可以直接调用原生的DataSourceBuilder来创建简单数据源。
 

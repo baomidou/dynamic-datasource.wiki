@@ -1,6 +1,8 @@
-springBoot2.x默认使用HikariCP，但在国内Druid的使用者非常庞大，此项目特地对其进行了适配，完成多数据源下使用Druid进行监控。
+springBoot2.x默认使用HikariCP，但在国内Druid的使用人群非常庞大，此项目对其进行了适配，完成多数据源下使用Druid进行监控。
 
-**注意** ：主从可以使用不同的数据库连接池，如  **master使用Druid监控，从库使用HikariCP**。如果不配置连接池type类型，默认是 **Druid优先于HikariCP** 。
+**注意** ：各个库可以使用不同的数据库连接池，如  **master使用Druid监控，从库使用HikariCP**。
+
+如果不配置连接池type类型，默认是 **Druid优先于HikariCP** 。
 
 1. 项目引入 `druid-spring-boot-starter` 依赖。
 
@@ -8,11 +10,11 @@ springBoot2.x默认使用HikariCP，但在国内Druid的使用者非常庞大，
 <dependency>
     <groupId>com.alibaba</groupId>
     <artifactId>druid-spring-boot-starter</artifactId>
-    <version>1.1.10</version>
+    <version>1.1.21</version>
 </dependency>
 ```
 
-2. **排除**  原生Druid的快速配置类。  ****
+2. **排除**  原生Druid的快速配置类。
 
 ```java
 @SpringBootApplication(exclude = DruidDataSourceAutoConfigure.class)
@@ -23,7 +25,7 @@ public class Application {
   }
 }
 ```
-某些springBoot的版本上面可能无法排除（尝试使用以下方式排除）
+某些springBoot的版本上面可能无法排除可用以下方式排除。
 ```yaml
 spring:
   autoconfigure:
