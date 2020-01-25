@@ -27,4 +27,5 @@
 
 * [Change Log](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/blob/master/CHANGELOG.md)
 * [苞米豆开源项目一览](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Baomidou-Project.md)
+* [捐赠](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Donate.md)
 
