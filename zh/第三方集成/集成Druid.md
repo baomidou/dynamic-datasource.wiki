@@ -12,7 +12,7 @@ springBoot2.x默认使用HikariCP，但在国内Druid的使用者非常庞大，
 </dependency>
 ```
 
-2. **排除**  原生Druid的快速配置类。
+2. **排除**  原生Druid的快速配置类。  ****
 
 ```java
 @SpringBootApplication(exclude = DruidDataSourceAutoConfigure.class)

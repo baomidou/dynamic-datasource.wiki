@@ -1,15 +1,10 @@
 ## Getting Started
 
-* [集成Druid](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-with-Druid)
-* [集成HikariCP](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-with-HikariCP)
-* [集成Mybatis-Plus](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-with-MybatisPlus)
-* [集成JNDIs数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-with-Jndi-DataSource)
-* [集成P6spy](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-with-P6spy)
-
-## Migration Guide
-
-* [3.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-3.0-Migration-Guide)
-* [2.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-2.0-Migration-Guide)
+* [集成Druid](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/zh/第三方集成/集成Druid)
+* [集成HikariCP](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/zh/第三方集成/集成HikariCP)
+* [集成Mybatis-Plus](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wikizh/第三方集成/集成MybatisPlus)
+* [集成JNDIs数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wikizh/第三方集成/集成Jndi数据源)
+* [集成P6spy](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wikizh/第三方集成/集成P6spy)
 
 ## Communication
 
