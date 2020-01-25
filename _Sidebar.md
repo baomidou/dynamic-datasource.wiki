@@ -1,11 +1,13 @@
 ## 第三方集成
 
-* [集成Druid](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-Druid)
-* [集成HikariCP](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-HikariCP)
-* [集成Mybatis-Plus](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-MybatisPlus)
-* [集成JNDIs数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-Jndi)
-* [集成P6spy](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-P6spy)
-* [集成Seata分布式事务](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-Seata)
+* [集成Druid](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-Druid)
+* [集成HikariCP](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-HikariCP)
+* [集成Mybatis-Plus](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-MybatisPlus)
+* [集成JNDIs数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-Jndi)
+* [集成P6spy](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-P6spy)
+* [集成Seata分布式事务](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-Seata)
+* [test](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/test/s)
+
 
 ## 进阶使用
 
@@ -18,6 +20,7 @@
 
 ## Communication
 
+* [调试源码](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Debug-SourceCode)
 * [FAQ](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/FAQ)
 * [Submit an issue](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/issues/new)
 * [Open a pull request](https://github.com/baomidou/dynamic-datasource-spring-boot-starte/compare)
@@ -25,5 +28,5 @@
 ## Information
 
 * [Change Log](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/blob/master/CHANGELOG.md)
-* [苞米豆开源项目一览](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Baomidou-Project.md)
-* [捐赠](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Donate.md)
+* [苞米豆开源项目一览](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Baomidou-Project)
+* [捐赠](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Donate)
