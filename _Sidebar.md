@@ -19,13 +19,11 @@
 ## Communication
 
 * [FAQ](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/FAQ)
-* [Ask a question](http://stackoverflow.com/search?q=kingfisher)
-* [Submit an issue](https://github.com/onevcat/Kingfisher/issues/new)
-* [Open a pull request](https://github.com/onevcat/Kingfisher/compare)
+* [Submit an issue](https://github.com/baomidou/dynamic-datasource-spring-boot-starte/issues/new)
+* [Open a pull request](https://github.com/baomidou/dynamic-datasource-spring-boot-starte/compare)
 
 ## Information
 
 * [Change Log](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/blob/master/CHANGELOG.md)
 * [苞米豆开源项目一览](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Baomidou-Project.md)
 * [捐赠](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Donate.md)
-
