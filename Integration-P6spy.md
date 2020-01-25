@@ -1,6 +1,6 @@
 p6sy大部分人最常用的功能就是格式化你的sql语句。
 
-[p6spyGithub] (https://github.com/p6spy/p6spy)
+p6spy官方Github https://github.com/p6spy/p6spy
 
 ```shell
 # 如在使用mybatis的过程中，原生输出的语句是带?号的。在需要复制到其他地方执行看效果的时候很不方便。

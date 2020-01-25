@@ -8,7 +8,7 @@
 
 ## 进阶使用
 
-* [自定义数据库来源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Custion-DataSource-Provider)
+* [自定义数据库来源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Custom-DataSource-Provider)
 * [手动添加移除数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Manual-Add-Remove-DataSource)
 * [手动解析数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Manual-Analysis-DataSource)
 * [敏感字段加密](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/ENCODE)
@@ -24,6 +24,6 @@
 
 ## Information
 
-* [Change Log](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/CHANGELOG.md)
+* [Change Log](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/blob/master/CHANGELOG.md)
 * [苞米豆开源项目一览](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Baomidou-Project.md)
 
