@@ -93,7 +93,7 @@ https://gitee.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/sa
     <dependency>
       <groupId>com.baomidou</groupId>
       <artifactId>dynamic-datasource-spring-boot-starter</artifactId>
-      <version>2.5.8</version>
+      <version>3.0.0</version>
     </dependency>
     <dependency>
       <groupId>mysql</groupId>
