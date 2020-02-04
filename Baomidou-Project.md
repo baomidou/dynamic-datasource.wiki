@@ -8,6 +8,6 @@
 
 <https://gitee.com/baomidou/lock4j-spring-boot-starter> 支持RedisTemplate、Redisson、Zookeeper 简单可靠的分布式锁 快速启动器。
 
-<https://gitee.com/baomidou/jobs> 分布式任务调度平台
+<https://gitee.com/baomidou/jobs> 分布式任务调度平台。
 
-<https://gitee.com/baomidou/mipac4j> 基于pac4j的安全框架
+<https://gitee.com/baomidou/shaun> 基于pac4j的安全框架。
