@@ -43,6 +43,7 @@ spring:
   datasource:
     druid:
       stat-view-servlet:
+        enabled: true
         loginUsername: admin
         loginPassword: 123456
     dynamic:
