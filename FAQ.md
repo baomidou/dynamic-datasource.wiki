@@ -1,6 +1,8 @@
 1. 多个库的事物如何处理？
 
-**不能 不能 不能**，一个业务操作涉及多个库不要加事物。
+一般不能，或者使用集成seata的分布式事务方案。
+
+https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-Seata
 
 2. 是否支持JPA？
 
