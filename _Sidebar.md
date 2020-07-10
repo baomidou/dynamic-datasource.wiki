@@ -5,6 +5,7 @@
 * [集成Mybatis-Plus](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-MybatisPlus)
 * [集成JNDI数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-Jndi)
 * [集成P6spy](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-P6spy)
+* [集成Quartz](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-Quartz)
 * [集成Seata分布式事务](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-Seata)
 
 ## 进阶使用
