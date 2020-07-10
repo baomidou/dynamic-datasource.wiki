@@ -11,7 +11,7 @@
         </dependency>
 ```
 
-2. 创建独立数据源BEAN并注解@QuartzDataSource标识这个是Quartz的数据源。
+2. 创建SchedulerFactoryBeanCustomizer来配置Quartz的个性化配置。
 
 ```yml
 spring:
@@ -38,3 +38,4 @@ spring:
 ```
 
 DataSource的创建方式有很多种,本示例项目不详细介绍,请自行google或者参考本项目的creator，只要能创建出来DataSource即可。
+https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Manual-Analysis-DataSource
