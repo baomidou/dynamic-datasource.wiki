@@ -26,11 +26,15 @@ spring:
     @Autowired
     private DataSourceProperties dataSourceProperties;
 
+    @Order(Ordered.HIGHEST_PRECEDENCE)
     @Bean
-    @QuartzDataSource
-    public DataSource dataSource() {
-        return dataSourceProperties.initializeDataSourceBuilder().build();
+    public SchedulerFactoryBeanCustomizer schedulerFactoryBeanCustomizer() {
+        DataSource dataSource = dataSourceProperties.initializeDataSourceBuilder().build();
+        return schedulerFactoryBean -> {
+            schedulerFactoryBean.setDataSource(dataSource);
+            schedulerFactoryBean.setTransactionManager(new DataSourceTransactionManager(dataSource));
+        };
     }
 ```
 
-DataSource的创建方式有很多种,本示例项目不详细介绍,请自行google，只要能创建出来DataSource即可。
+DataSource的创建方式有很多种,本示例项目不详细介绍,请自行google或者参考本项目的creator，只要能创建出来DataSource即可。
