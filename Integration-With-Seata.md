@@ -10,6 +10,19 @@ seata 官方Github示例地址: https://github.com/seata/seata-samples
 
 题外话：一般需要分布式事务的场景大多数都是微服务化，个人并不建议在单体项目引入多数据源+分布式事务，有能力尽早拆开，可为过度方案。
 
+# 注意事项
+
+dynamic-datasource-sring-boot-starter 组件内部开启seata后会自动使用DataSourceProxy来包装DataSource,所以需要以下方式来保持兼容
+
+1.如果你引入的是seata-all,请不要使用@EnableAutoDataSourceProxy注解。
+
+2.如果你引入的是seata-spring-boot-starter 请关闭自动代理。
+
+```
+seata:
+  enable-auto-data-source-proxy: false
+```
+
 # 案例
 
 ## 介绍
