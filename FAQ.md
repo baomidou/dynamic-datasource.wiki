@@ -13,11 +13,9 @@
 2. 推荐使用集成seata的分布式事务方案，详细示例及文档，现阶段是seata1.0.0近期会升级到seata1.2.0。
 https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-Seata
 
-### 内部调用导致切换数据源失败。
+### 2.内部调用导致切换数据源失败。
 
-查看以下示例回答
-
-外部调用userservice.test1()能在执行test2()切换到second数据源吗？  
+查看以下示例回答 外部调用 `userservice.test1()` 能在执行到 `test2()` 切换到second数据源吗？  
 
 ```java
 public UserService {
@@ -36,10 +34,10 @@ public UserService {
 
 ```
 
-答案：！！！不能不能不能！！！！
+答案：**！！！不能不能不能！！！！**
 
+解决方法:
 
-解决方法
 1. 通常有test2（）提到另外一个service,单独调用。
 
 2. 注册自己再进行调用。（如下）
