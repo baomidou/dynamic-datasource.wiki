@@ -1,22 +1,23 @@
-1. IllegalArgumentException.
+# 为什么我切换数据源失败了？
 
-如果看到如下异常,说明使用的是JDK代理. 需要强制配置成cglib代理.
+### 1.检查是否开启了spring的事务，如`@Transactional`,如有则会导致切换失败。
 
-```java
-java.lang.IllegalArgumentException: Can not set final java.lang.Class field com.baomidou.mybatisplus.core.override.MybatisMapperProxy.mapperInterface to org.springframework.aop.framework.JdkDynamicAopProxy
-```
+原因： spring开启事务后会维护一个ConnectionHolder，保证在整个事务下，都是用同一个数据库连接。
 
-绝大部分springboot都无需手动配置，如果遇到以上问题可以强制手动配置下，也可以进群反馈什么配置环境会是jdk代理而不是cglib代理。
+本程序是基于aop来实现的多数据源的切换，市面暂无成熟可靠的支持原生spring事务的方案，如果有请联系我或这届贡献代码或进群与我探讨。
 
-```yml
-spring:
-  aop:
-    proxy-target-class: true
-    auto: true
-```
+**解决方案：**
 
-2. 不能切换数据源？
-大部分是因为内部调用，请通过其他途径学习aop知识。
+1. 如果你只有几个数据源且需要强一致的数据源，请自行查阅资料 **多数据源事务** 进行手动配置。
+
+2. 推荐使用集成seata的分布式事务方案，详细示例及文档，现阶段是seata1.0.0近期会升级到seata1.2.0。
+https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-Seata
+
+### 内部调用导致切换数据源失败。
+
+查看以下示例回答
+
+外部调用userservice.test1()能在执行test2()切换到second数据源吗？  
 
 ```java
 public UserService {
@@ -33,9 +34,17 @@ public UserService {
     }
 }
 
-// 外部调用userservice.test1()能在执行test2()切换到second数据源吗？  ！！！不能不能不能！！！！
-// 解决方法通常有test2（）提到另外一个service去或者注册自己
+```
 
+答案：！！！不能不能不能！！！！
+
+
+解决方法
+1. 通常有test2（）提到另外一个service,单独调用。
+
+2. 注册自己再进行调用。（如下）
+
+```java
 public UserService {
 
 prvate UserService userService;
@@ -54,8 +63,20 @@ prvate UserService userService;
 
 ```
 
-3. 多个库的事物如何处理？
+# 程序抛出IllegalArgumentException，是什么问题？
 
-原生不支持，只支持使用集成seata的分布式事务方案。
+如果看到如下异常,说明使用的是JDK代理. 需要强制配置成cglib代理.
 
-https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-Seata
+```java
+java.lang.IllegalArgumentException: Can not set final java.lang.Class field com.baomidou.mybatisplus.core.override.MybatisMapperProxy.mapperInterface 
+to org.springframework.aop.framework.JdkDynamicAopProxy
+```
+
+绝大部分springboot都无需手动配置，如果遇到以上问题可以强制手动配置下，也可以进群反馈什么配置环境会是jdk代理而不是cglib代理。
+
+```yml
+spring:
+  aop:
+    proxy-target-class: true
+    auto: true
+```
