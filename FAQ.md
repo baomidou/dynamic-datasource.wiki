@@ -1,5 +1,3 @@
-[TOC]
-
 # 为什么我切换数据源失败了？
 
 ### 1.检查是否开启了spring的事务，如`@Transactional`,如有则会导致切换失败。
@@ -80,3 +78,21 @@ spring:
     proxy-target-class: true
     auto: true
 ```
+
+# dbType not support
+
+```properties
+# 打开PSCache，并且指定每个连接上PSCache的大小（防火墙这一块一定不能开，sqlite不支持，会导致奇怪的异常）
+spring.datasource.poolPreparedStatements=true
+spring.datasource.maxPoolPreparedStatementPerConnectionSize=20
+# 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙去掉
+spring.datasource.filters=stat,log4j
+# 通过connectProperties属性来打开mergeSql功能；慢SQL记录
+spring.datasource.connectionProperties=druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+# 合并多个DruidDataSource的监控数据
+spring.datasource.useGlobalDataSourceStat=true
+```
+
+https://gitee.com/baomidou/dynamic-datasource-spring-boot-starter/issues/I1NLER
+
+https://juejin.im/post/5f0bf9935188252e703ac64d
