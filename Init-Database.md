@@ -1,5 +1,7 @@
 多数据源支持启动的时候初始化表格数据，每个数据源可以通过配置初始化不同的schema(建表语句) 和data(数据)。
 
+示例： 演示订单，产品，程序启动的时候都需要初始化不同的表和数据。
+
 ```shell
 src
   main
@@ -35,3 +37,7 @@ spring:
           schema: db/user/schema.sql
           data: db/user/data.sql
 ```
+
+底层用的是PathMatchingResourcePatternResolver扫描文件，所以也同样支持通配符扫描文件，自己探索下吧。
+
+https://www.jianshu.com/p/c714d1d0f533  PathMatchingResourcePatternResolver文章。
