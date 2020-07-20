@@ -2,7 +2,7 @@
 
 示例： 演示订单，产品，程序启动的时候都需要初始化不同的表和数据。
 
-```shell
+```sql
 src
   main
     resources
