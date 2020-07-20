@@ -2,9 +2,18 @@
 
 ```shell
 src
-   main
-       resources
-                
+  main
+    resources
+      db
+        order
+          schema.sql
+          data.sql
+        product
+          schema.sql
+          data.sql
+        user
+          schema.sql
+          data.sql
 ```
 
 ```yml
