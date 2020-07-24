@@ -79,6 +79,71 @@ spring:
     auto: true
 ```
 
+# shiro 引起的AOP失效
+在shiro框架中(UserRealm)使用@Autowire 注入的类, 缓存注解和事务注解都失效。  
+```
+@Component
+public class UserRealm extends AuthorizingRealm {
+    @Lazy
+    @Autowired
+    private IUserService userService;
+	//... 省略其他无关的内容
+}
+```
+
+
+解决方法:  
+1.在Shiro框架中注入Bean时, 不使用@Autowire, 使用ApplicationContextRegister.getBean()方法,手动注入bean. 保证该方法只有在程序完全启动运行时,才被注入  
+2.使用@Autowire+@Lazy注解,设置注入到Shiro框架的Bean延时加载(即在第一次使用的时候加载)
+
+失败原因:  
+在spring初始化bean的阶段中,大致上分为三段: BeanFactoryPostProcessor -> BeanPostProcessor -> Bean   
+这三种都是单例bean. 只不过会按照这个优先级进行初始化, shiro引起AOP失效的原因: ShiroFilterFactoryBean 是一个 BeanPostProcessor ,  
+比普通的单例Bean都优先加载, 所以他依赖注入的bean都无法正确的进行切面  
+
+ShiroFilterFactoryBean 实际的依赖情况:  
+ShiroFilterFactoryBean ->  SecurityManager -> UserRealm -> IUserService
+
+IUserService依赖的其他 service 也会失效
+IUserService-> MenuService -> RoleService 
+*** 
+
+# 初始化失效
+初始化包括: @PostConstruct 注解, InitializingBean接口, 自定义init-method
+
+```java
+@Component
+public class MyConfiguration {
+    @Resource
+    private UserMapper userMapper;
+    @DS("slave")
+    @PostConstruct
+    public void init(){
+        // 无法选择正确的数据源
+        userMapper.selectById(1);
+    }
+}
+```
+
+解决方法：监听容器启动完成事件, 在容器完成后做初始化
+```java
+@Component
+public class MyConfiguration {
+    @DS("slave")
+    @EventListener
+    public void onApplicationEvent(ContextRefreshedEvent event) {
+        // 成功选择正确的数据源
+        userMapper.selectById(1);
+    }
+}
+```
+
+有兴趣的朋友可以查看spring源码的这个方法 : `org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory#initializeBean(java.lang.String, java.lang.Object, org.springframework.beans.factory.support.RootBeanDefinition)`  
+在初始化完成后, bean 进入增强阶段, 所以这个阶段的任何AOP都是无效的
+
+***
+
+
 # dbType not support
 
 ```properties
