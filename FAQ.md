@@ -10,12 +10,12 @@
 
 1. 如果你只有几个数据源且需要强一致的数据源，请自行查阅资料 **多数据源事务** 进行手动配置。
 
-2. 推荐使用集成seata的分布式事务方案，详细示例及文档，现阶段是seata1.0.0近期会升级到seata1.2.0。
+2. 推荐使用集成seata的分布式事务方案，详细示例及文档，示例项目是seata1.3.0。
 https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-Seata
 
 ### 2.内部调用导致切换数据源失败。
 
-查看以下示例回答 外部调用 `userservice.test1()` 能在执行到 `test2()` 切换到second数据源吗？  
+查看以下示例 回答 外部调用 `userservice.test1()` 能在执行到 `test2()` 切换到second数据源吗？  
 
 ```java
 public UserService {
@@ -34,7 +34,7 @@ public UserService {
 
 ```
 
-答案：**！！！不能不能不能！！！！**
+答案：**！！！不能不能不能！！！！** 数据源核心原理是基于aop代理实现切换，内部方法调用不会使用aop。
 
 解决方法:
 
@@ -59,24 +59,6 @@ prvate UserService userService;
     }
 }
 
-```
-
-# 程序抛出IllegalArgumentException，是什么问题？
-
-如果看到如下异常,说明使用的是JDK代理. 需要强制配置成cglib代理.
-
-```java
-java.lang.IllegalArgumentException: Can not set final java.lang.Class field com.baomidou.mybatisplus.core.override.MybatisMapperProxy.mapperInterface 
-to org.springframework.aop.framework.JdkDynamicAopProxy
-```
-
-绝大部分springboot都无需手动配置，如果遇到以上问题可以强制手动配置下，也可以进群反馈什么配置环境会是jdk代理而不是cglib代理。
-
-```yml
-spring:
-  aop:
-    proxy-target-class: true
-    auto: true
 ```
 
 # shiro 引起的AOP失效
