@@ -61,7 +61,7 @@ prvate UserService userService;
 
 ```
 
-# shiro 引起的AOP失效
+### 3.shiro 引起的AOP失效
 在shiro框架中(UserRealm)使用@Autowire 注入的类, 缓存注解和事务注解都失效。  
 ```
 @Component
@@ -72,7 +72,6 @@ public class UserRealm extends AuthorizingRealm {
 	//... 省略其他无关的内容
 }
 ```
-
 
 解决方法:  
 1.在Shiro框架中注入Bean时, 不使用@Autowire, 使用ApplicationContextRegister.getBean()方法,手动注入bean. 保证该方法只有在程序完全启动运行时,才被注入  
@@ -88,6 +87,7 @@ ShiroFilterFactoryBean ->  SecurityManager -> UserRealm -> IUserService
 
 IUserService依赖的其他 service 也会失效
 IUserService-> MenuService -> RoleService 
+
 *** 
 
 # 初始化失效
