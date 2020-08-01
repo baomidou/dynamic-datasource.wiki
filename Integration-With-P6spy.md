@@ -25,8 +25,21 @@ select * from user where age>6
 spring:
   datasource:
     dynamic:
+      primary: master #设置默认的数据源或者数据源组,默认值即为master
+      strict: false #设置严格模式,默认false不启动. 启动后在未匹配到指定数据源时候会抛出异常,不启动则使用默认数据源.
       p6spy: true # 默认false,建议线上关闭。
-```
+      datasource:
+        master:
+          username: sa
+          password: ""
+          url: jdbc:h2:mem:test
+          driver-class-name: org.h2.Driver
+          p6spy: false # 如果这个库不需要可单独关闭。
+        slave:
+          username: sa
+          password: ""
+          url: jdbc:h2:mem:test
+          driver-class-name: org.h2.Driver
 
 3. 引入相关配置文件。
 
@@ -35,46 +48,4 @@ spring:
 ```properties
 # 一个最简单配置,定义slf4j日志输出。 更多参数请自行了解。
 appender=com.p6spy.engine.spy.appender.Slf4JLogger
-```
-
-4. 底层集成原理。
-
-项目启动的时候检测到配置设置了p6spy: true 且依赖中有P6SPY的jar包，才会设置p6spy为true。在添加数据源的时候使用P6DataSource包住原数据源。
-
-[DynamicRountingDataSource](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/blob/master/src/main/java/com/baomidou/dynamic/datasource/DynamicRoutingDataSource.java)
-
-```java
-  /**
-   * 添加数据源
-   *
-   * @param ds 数据源名称
-   * @param dataSource 数据源
-   */
-  public synchronized void addDataSource(String ds, DataSource dataSource) {
-    if (p6spy) {
-      dataSource = new P6DataSource(dataSource);
-      log.info("dynamic-datasource [{}] wrap p6spy plugin", ds);
-    }
-    if (seata) {
-      dataSource = new DataSourceProxy(dataSource);
-      log.info("dynamic-datasource [{}] wrap seata plugin", ds);
-    }
-    dataSourceMap.put(ds, dataSource);
-    if (ds.contains(UNDERLINE)) {
-      String group = ds.split(UNDERLINE)[0];
-      if (groupDataSources.containsKey(group)) {
-        groupDataSources.get(group).addDatasource(dataSource);
-      } else {
-        try {
-          DynamicGroupDataSource groupDatasource = new DynamicGroupDataSource(group, strategy.newInstance());
-          groupDatasource.addDatasource(dataSource);
-          groupDataSources.put(group, groupDatasource);
-        } catch (Exception e) {
-          log.error("dynamic-datasource - add the datasource named [{}] error", ds, e);
-          dataSourceMap.remove(ds);
-        }
-      }
-    }
-    log.info("dynamic-datasource - load a datasource named [{}] success", ds);
-  }
 ```
