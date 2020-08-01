@@ -10,6 +10,7 @@
 
 ## 进阶使用
 
+* [自定义注解](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Custom-Annotation)
 * [自定义数据库来源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Custom-DataSource-Provider)
 * [添加移除数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Manual-Add-Remove-DataSource)
 * [手动解析数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Manual-Analysis-DataSource)
