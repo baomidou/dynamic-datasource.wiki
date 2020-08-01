@@ -31,6 +31,10 @@ seata:
 
 参考复制seata-samples下的相关工程  感谢HelloWoodes。
 
+https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples
+
+此工程下的`seata-sample` 已所有都配置和环境都准备完毕，直接执行测试。
+
 ## 环境准备
 
 为了快速演示相关环境都采用docker部署，生产上线请参考seata官方文档使用。
@@ -67,57 +71,24 @@ CREATE DATABASE IF NOT EXIST seata-account;
 
 1. 搭建一个基础的springboot maven项目。
 
-https://gitee.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples 
+https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples
 
-此工程下的`dynamic-seata-sample` 已所有都配置完毕，在上面的环境准备中如已都配置完毕即可直接执行测试。
+此工程下的`seata-sample` 已所有都配置完毕，在上面的环境准备中如已都配置完毕即可直接执行测试。
 
 2. 引入相关依赖，seata+druid+mybatisPlus+dynamic-datasource+mysql+lombok。
 
 ```xml
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-web</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>com.alibaba.cloud</groupId>
-      <artifactId>spring-cloud-alibaba-seata</artifactId>
-      <exclusions>
-        <exclusion>
-          <groupId>io.seata</groupId>
-          <artifactId>seata-all</artifactId>
-        </exclusion>
-      </exclusions>
-      <version>2.1.1.RELEASE</version>
-    </dependency>
-    <dependency>
-      <groupId>io.seata</groupId>
-      <artifactId>seata-all</artifactId>
-      <version>1.0.0</version>
-    </dependency>
-    <dependency>
-      <groupId>com.alibaba</groupId>
-      <artifactId>druid-spring-boot-starter</artifactId>
-    </dependency>
-   <dependency>
-      <groupId>com.baomidou</groupId>
-      <artifactId>mybatis-plus-boot-starter</artifactId>
-      <version>3.3.0</version>
-    </dependency>
-    <dependency>
-      <groupId>com.baomidou</groupId>
-      <artifactId>dynamic-datasource-spring-boot-starter</artifactId>
-      <version>3.0.0</version>
-    </dependency>
-    <dependency>
-      <groupId>mysql</groupId>
-      <artifactId>mysql-connector-java</artifactId>
-      <scope>runtime</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.projectlombok</groupId>
-      <artifactId>lombok</artifactId>
-      <scope>provided</scope>
-    </dependency>
+        <dependency>
+            <groupId>io.seata</groupId>
+            <artifactId>seata-spring-boot-starter</artifactId>
+            <version>1.3.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>dynamic-datasource-spring-boot-starter</artifactId>
+            <version>3.2.0</version>
+        </dependency>
+# 省略，查看示例项目
 ```
 
 3.  编写相关yaml配置。
@@ -128,193 +99,57 @@ spring:
     name: dynamic
   datasource:
     dynamic:
-      primary: order #主库设置成order库
-      strict: true   #开启严格模式  非必须
-      seata: true    #手动开启seata
-      datasource:    #每个数据源连接自己对应的数据库
+      primary: order
+      strict: true
+      seata: true    #开启seata代理，开启后默认每个数据源都代理，如果某个不需要代理可单独关闭
+      seata-mode: AT #支持XA及AT模式,默认AT
+      datasource:
         order:
           username: root
           password: 123456
-          url: jdbc:mysql://localhost:3306/seata_order?useUnicode=true&characterEncoding=utf8&allowMultiQueries=true&useSSL=false
+          url: jdbc:mysql://39.108.158.138:3306/seata_order?useUnicode=true&characterEncoding=utf8&allowMultiQueries=true&useSSL=false
           driver-class-name: com.mysql.cj.jdbc.Driver
-          schema: db/schema-order.sql #自动执行对应的数据库sql建表
+          schema: classpath:db/schema-order.sql
         account:
           username: root
           password: 123456
-          url: jdbc:mysql://localhost:3306/seata_account?useUnicode=true&characterEncoding=utf8&allowMultiQueries=true&useSSL=false
+          url: jdbc:mysql://39.108.158.138:3306/seata_account?useUnicode=true&characterEncoding=utf8&allowMultiQueries=true&useSSL=false
           driver-class-name: com.mysql.cj.jdbc.Driver
-          schema: db/schema-account.sql
+          schema: classpath:db/schema-account.sql
         product:
           username: root
           password: 123456
-          url: jdbc:mysql://localhost:3306/seata_product?useUnicode=true&characterEncoding=utf8&allowMultiQueries=true&useSSL=false
+          url: jdbc:mysql://39.108.158.138:3306/seata_product?useUnicode=true&characterEncoding=utf8&allowMultiQueries=true&useSSL=false
           driver-class-name: com.mysql.cj.jdbc.Driver
-          schema: db/schema-product.sql
-
-  cloud:
-    alibaba:
-      seata:
-        tx-service-group: my_test_tx_group  #必须，和file.conf里配置对应上,详情自行了解seata。
-
-```
-
-4. 配置seata启动需要的registry.conf和file.conf。
-
-相关概念请自行去seata官网学习,大致就是seata需要的注册和配置。
-
-这两个配置文件都放在resources下面。
-
-**registry.conf**
-
-```shell
-registry {
-  # file 、nacos 、eureka、redis、zk、consul、etcd3、sofa
-  type = "file"
-
-  nacos {
-    serverAddr = "localhost"
-    namespace = "public"
-    cluster = "default"
-  }
-  eureka {
-    serviceUrl = "http://localhost:1001/eureka"
-    application = "default"
-    weight = "1"
-  }
-  redis {
-    serverAddr = "localhost:6379"
-    db = "0"
-  }
-  zk {
-    cluster = "default"
-    serverAddr = "127.0.0.1:2181"
-    session.timeout = 6000
-    connect.timeout = 2000
-  }
-  consul {
-    cluster = "default"
-    serverAddr = "127.0.0.1:8500"
-  }
-  etcd3 {
-    cluster = "default"
-    serverAddr = "http://localhost:2379"
-  }
-  sofa {
-    serverAddr = "127.0.0.1:9603"
-    application = "default"
-    region = "DEFAULT_ZONE"
-    datacenter = "DefaultDataCenter"
-    cluster = "default"
-    group = "SEATA_GROUP"
-    addressWaitTime = "3000"
-  }
-  file {
-    name = "file.conf"
-  }
-}
-
-config {
-  # file、nacos 、apollo、zk
-  type = "file"
-
-  nacos {
-    serverAddr = "localhost"
-    namespace = "public"
-    cluster = "default"
-  }
-  apollo {
-    app.id = "seata-server"
-    apollo.meta = "http://192.168.1.204:8801"
-  }
-  zk {
-    serverAddr = "127.0.0.1:2181"
-    session.timeout = 6000
-    connect.timeout = 2000
-  }
-  file {
-    name = "file.conf"
-  }
-}
-```
-
-**file.conf**
-
-```shell
-transport {
-  # tcp udt unix-domain-socket
-  type = "TCP"
-  #NIO NATIVE
-  server = "NIO"
-  #enable heartbeat
-  heartbeat = true
-  # the client batch send request enable
-  enable-client-batch-send-request = true
-  #thread factory for netty
-  thread-factory {
-    boss-thread-prefix = "NettyBoss"
-    worker-thread-prefix = "NettyServerNIOWorker"
-    server-executor-thread-prefix = "NettyServerBizHandler"
-    share-boss-worker = false
-    client-selector-thread-prefix = "NettyClientSelector"
-    client-selector-thread-size = 1
-    client-worker-thread-prefix = "NettyClientWorkerThread"
-    # netty boss thread size,will not be used for UDT
-    boss-thread-size = 1
-    #auto default pin or 8
-    worker-thread-size = 8
-  }
-  shutdown {
-    # when destroy server, wait seconds
-    wait = 3
-  }
-  serialization = "seata"
-  compressor = "none"
-}
-service {
-  #transaction service group mapping
-  vgroup_mapping.my_test_tx_group = "default"
-  #only support when registry.type=file, please don't set multiple addresses
-  default.grouplist = "127.0.0.1:8091"
-  #degrade, current not support
-  enableDegrade = false
-  #disable seata
-  disableGlobalTransaction = false
-}
-
-client {
-  rm {
-    async.commit.buffer.limit = 10000
-    lock {
-      retry.internal = 10
-      retry.times = 30
-      retry.policy.branch-rollback-on-conflict = true
-    }
-    report.retry.count = 5
-    table.meta.check.enable = false
-    report.success.enable = true
-  }
-  tm {
-    commit.retry.count = 5
-    rollback.retry.count = 5
-  }
-  undo {
-    data.validation = true
-    log.serialization = "jackson"
-    log.table = "undo_log"
-  }
-  log {
-    exceptionRate = 100
-  }
-  support {
-    # auto proxy the DataSource bean
-    spring.datasource.autoproxy = false
-  }
-}
+          schema: classpath:db/schema-product.sql
+        test:
+          username: sa
+          password: ""
+          url: jdbc:h2:mem:test
+          driver-class-name: org.h2.Driver
+          seata: false #这个数据源不需要seata
+seata:
+  enabled: true
+  application-id: applicationName
+  tx-service-group: my_test_tx_group
+  #一定要是false
+  enable-auto-data-source-proxy: false
+  service:
+    vgroup-mapping:
+      #key与上面的tx-service-group的值对应
+      my_test_tx_group: default
+    grouplist:
+      #seata-server地址仅file注册中心需要
+      default: 39.108.158.138:8091
+  config:
+    type: file
+  registry:
+    type: file
 ```
 
 ## 代码编写
 
-参考工程下面的代码完成controller,service,dao,entity,dto等。
+参考工程下面的代码完成controller,service,maaper,entity,dto等。
 
 订单服务
 
