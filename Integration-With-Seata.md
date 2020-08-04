@@ -63,7 +63,7 @@ CREATE DATABASE IF NOT EXIST seata-account;
 
 4. 准备相关数据库脚本。
 
-每个数据库下简历相关的表，seata需要undo_log来监测和回滚。
+每个数据库下脚本相关的表，seata需要undo_log来监测和回滚。
 
 相关的脚本不用自行准备，本工程已在resources/db下面准备好，另外配合多数据源的自动执行脚本功能，应用启动后会自动执行。
 
