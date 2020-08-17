@@ -16,7 +16,7 @@
 
 ### 案例
 
-[动态增加删除数据源示例项目](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples/dynamic-add-remove-datasource/src/main/java/com/baomidou/samples/dynamicload)
+[动态增加删除数据源示例项目](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples/add-remove-datasource-sample)
 
 ```java
 @RestController
