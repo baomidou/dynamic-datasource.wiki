@@ -7,6 +7,7 @@
 * [集成P6spy](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-P6spy)
 * [集成Quartz](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-Quartz)
 * [集成Seata分布式事务](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-Seata)
+* [集成ShardingJdbc](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-ShardingJdbc)
 
 ## 进阶使用
 
