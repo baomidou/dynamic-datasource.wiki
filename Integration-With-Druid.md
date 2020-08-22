@@ -1,15 +1,18 @@
 # 前言
 Druid官方仓库 https://github.com/alibaba/druid
-    最新版本    
+
+最新版本 
 <a href="http://mvnrepository.com/artifact/com.alibaba/druid" target="_blank">
     <img src="https://img.shields.io/maven-central/v/com.alibaba/druid.svg" >
 </a>
 
 springBoot2.0开始默认使用HikariCP，但国内Druid的使用人群非常庞大，本项目能简单快速高效完成对其的集成。
 
-**注意** ：各个库可以使用不同的数据库连接池，如  **master使用Druid监控，从库使用HikariCP**。
+**注意** ：
 
-如果项目同时存在Druid和HikariCP并且未配置连接池type类型，默认 **Druid优先于HikariCP** 。
+1.各个库可以使用不同的数据库连接池，如  **master使用Druid监控，从库使用HikariCP**。
+
+2. 如果项目同时存在Druid和HikariCP并且未配置连接池type类型，默认 **Druid优先于HikariCP** 。
 
 # 使用方法
 
