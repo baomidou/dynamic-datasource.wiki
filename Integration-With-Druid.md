@@ -1,15 +1,15 @@
 # 前言
 Druid官方仓库 https://github.com/alibaba/druid
-最新版本
-<a href="http://mvnrepository.com/artifact/com.baomidou/dynamic-datasource-spring-boot-starter" target="_blank">
-    <img src="https://img.shields.io/maven-central/v/com.baomidou/dynamic-datasource-spring-boot-starter.svg" >
+    最新版本    
+<a href="http://mvnrepository.com/artifact/com.alibaba/druid" target="_blank">
+    <img src="https://img.shields.io/maven-central/v/com.alibaba/druid.svg" >
 </a>
 
-springBoot2.x默认使用HikariCP，但在国内Druid的使用人群非常庞大，此项目对其进行了适配，完成多数据源下使用Druid进行监控。
+springBoot2.0开始默认使用HikariCP，但国内Druid的使用人群非常庞大，本项目能简单快速高效完成对其的集成。
 
 **注意** ：各个库可以使用不同的数据库连接池，如  **master使用Druid监控，从库使用HikariCP**。
 
-如果不配置连接池type类型，默认是 **Druid优先于HikariCP** 。
+如果项目同时存在Druid和HikariCP并且未配置连接池type类型，默认 **Druid优先于HikariCP** 。
 
 # 使用方法
 
@@ -19,7 +19,7 @@ springBoot2.x默认使用HikariCP，但在国内Druid的使用人群非常庞大
 <dependency>
     <groupId>com.alibaba</groupId>
     <artifactId>druid-spring-boot-starter</artifactId>
-    <version>1.1.21</version>
+    <version>1.1.23</version>
 </dependency>
 ```
 
@@ -34,7 +34,9 @@ public class Application {
   }
 }
 ```
+
 某些springBoot的版本上面可能无法排除可用以下方式排除。
+
 ```yaml
 spring:
   autoconfigure:
@@ -174,8 +176,11 @@ spring:
             public-key: #（非全局参数）设置即表示启用加密,底层会自动帮你配置相关的连接参数和filter。
 #           ......
 
-# 生成 publickey 和密码 
+# 生成 publickey 和密码，推荐使用本项目自带的加密方法。
 # java -cp druid-1.1.10.jar com.alibaba.druid.filter.config.ConfigTools youpassword
 ```
+
+所有支持的参数源码 https://github.com/baomidou/dynamic-datasource-spring-boot-starter/blob/master/src/main/java/com/baomidou/dynamic/datasource/spring/boot/autoconfigure/druid/DruidConfig.java
+如有缺失可参考提交PR。
 
 如上即可配置访问用户和密码，访问 http://localhost:8080/druid/index.html 查看druid监控。
