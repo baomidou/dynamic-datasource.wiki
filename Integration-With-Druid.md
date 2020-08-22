@@ -1,8 +1,12 @@
+# 前言
+
 springBoot2.x默认使用HikariCP，但在国内Druid的使用人群非常庞大，此项目对其进行了适配，完成多数据源下使用Druid进行监控。
 
 **注意** ：各个库可以使用不同的数据库连接池，如  **master使用Druid监控，从库使用HikariCP**。
 
 如果不配置连接池type类型，默认是 **Druid优先于HikariCP** 。
+
+# 使用方法
 
 1. 项目引入 `druid-spring-boot-starter` 依赖。
 
