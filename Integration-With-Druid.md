@@ -12,7 +12,7 @@ springBoot2.0开始默认使用HikariCP，但国内Druid的使用人群非常庞
 
 1.各个库可以使用不同的数据库连接池，如  **master使用Druid监控，从库使用HikariCP**。
 
-2. 如果项目同时存在Druid和HikariCP并且未配置连接池type类型，默认 **Druid优先于HikariCP** 。
+2.如果项目同时存在Druid和HikariCP并且未配置连接池type类型，默认 **Druid优先于HikariCP** 。
 
 # 使用方法
 
