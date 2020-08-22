@@ -1,10 +1,9 @@
 # 前言
 Druid官方仓库 https://github.com/alibaba/druid
-
-    <a href="http://mvnrepository.com/artifact/com.baomidou/dynamic-datasource-spring-boot-starter" target="_blank">
 最新版本
-        <img src="https://img.shields.io/maven-central/v/com.baomidou/dynamic-datasource-spring-boot-starter.svg" >
-    </a>
+<a href="http://mvnrepository.com/artifact/com.baomidou/dynamic-datasource-spring-boot-starter" target="_blank">
+    <img src="https://img.shields.io/maven-central/v/com.baomidou/dynamic-datasource-spring-boot-starter.svg" >
+</a>
 
 springBoot2.x默认使用HikariCP，但在国内Druid的使用人群非常庞大，此项目对其进行了适配，完成多数据源下使用Druid进行监控。
 
