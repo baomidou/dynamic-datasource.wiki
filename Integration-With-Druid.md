@@ -48,9 +48,13 @@ spring:
 
 为什么要排除DruidDataSourceAutoConfigure ？   
 
-> DruidDataSourceAutoConfigure会注入一个DataSourceWrapper，其会在原生的spring.datasource下找url,username,password等。而我们动态数据源的配置路径是变化的。
+DruidDataSourceAutoConfigure会注入一个DataSourceWrapper，其会在原生的spring.datasource路径下找url,username,password等。而我们动态数据源的配置路径是变化的。
 
-3. 其他属性依旧如原生`druid-spring-boot-starter`的配置。
+3. 配置druid的全局参数和每个数据库的独立参数。
+
+. 如果所有参数属性都未配置，则保持druid原始属性。
+. 如果配置了全局参数，则每一个数据源都会使用相同参数。
+. 如果同时配置了全局参数和独立参数，则根据局部优先原则，则独立参数生效。
 
 ```yaml
 spring:
@@ -61,7 +65,7 @@ spring:
         loginUsername: admin
         loginPassword: 123456
     dynamic:
-      druid: #以下是全局默认值，可以全局更改
+      druid: #以下是支持的全局默认值
         initial-size:
         max-active:
         min-idle:
@@ -173,10 +177,10 @@ spring:
           password: 123456
           driver-class-name: com.mysql.jdbc.Driver
           url: jdbc:mysql://xx.xx.xx.xx:3306/dynamic?characterEncoding=utf8&useSSL=false
-          druid: # 以下参数针对每个库可以重新设置druid参数
+          druid: # 以下是独立参数，每个库可以重新设置
             initial-size:
             validation-query: select 1 FROM DUAL #比如oracle就需要重新设置这个
-            public-key: #（非全局参数）设置即表示启用加密,底层会自动帮你配置相关的连接参数和filter。
+            public-key: #（非全局参数）设置即表示启用加密,底层会自动帮你配置相关的连接参数和filter，推荐使用本项目自带的加密方法。
 #           ......
 
 # 生成 publickey 和密码，推荐使用本项目自带的加密方法。
@@ -184,6 +188,7 @@ spring:
 ```
 
 所有支持的参数源码 https://github.com/baomidou/dynamic-datasource-spring-boot-starter/blob/master/src/main/java/com/baomidou/dynamic/datasource/spring/boot/autoconfigure/druid/DruidConfig.java
-如有缺失可参考提交PR。
+
+如有参数缺失可参考源码提交PR。
 
 如上即可配置访问用户和密码，访问 http://localhost:8080/druid/index.html 查看druid监控。
