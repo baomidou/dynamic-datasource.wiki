@@ -1,12 +1,15 @@
 # 前言
 
-MybatisPlus官方Github https://github.com/baomidou/mybatis-plus 。
+1. MybatisPlus官方Github https://github.com/baomidou/mybatis-plus 。
 
-最新版本 
+2. 最新版本 
 <a href="http://mvnrepository.com/artifact/com.baomidou/mybatis-plus" target="_blank">
     <img src="https://img.shields.io/maven-central/v/com.baomidou/mybatis-plus.svg" >
 </a>
-只要引入了mybatisPlus相关jar包，项目自动集成，兼容mybatisPlus 2.x和3.x的版本。
+
+3. 官方文档 https://mybatis.plus/
+
+只要引入了mybatisPlus相关jar包，项目自动集成，兼容mybatisPlus 2.x和3.x的版本，并不需要额外配置。
 
 [多数据源与mybatis-Plus2集成示例工程](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples/mybatisplus2-sample)
 [多数据源与mybatis-Plus3集成示例工程](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples/mybatisplus3-sample)
