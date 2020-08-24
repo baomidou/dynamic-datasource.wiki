@@ -1,8 +1,29 @@
-HikariCP官方地址  https://github.com/brettwooldridge/HikariCP 。
+# 前言
 
-SpringBoot 2.+ 默认引入了HikariCP，除非对版本有要求无需再次引入。
+HikariCP官方Github  https://github.com/brettwooldridge/HikariCP 。
+
+最新版本 
+<a href="http://mvnrepository.com/artifact/com.zaxxer/HikariCP" target="_blank">
+    <img src="https://img.shields.io/maven-central/v/com.zaxxer/HikariCP.svg" >
+</a>
+
+# 使用方法
+
+1. 项目引入 `HikariCP` 依赖。
+
+SpringBoot2.0开始默认使用HikariCP，除非对版本有要求无需再次引入。
 
 使用SpringBoot 1.5.x的版本需手动引入，对应的版本请根据自己环境和HikariCP官方地址自行选择。
+
+```xml
+<dependency>
+    <groupId>com.zaxxer</groupId>
+    <artifactId>HikariCP</artifactId>
+    <version>3.4.5</version>
+</dependency>
+```
+
+2. 配置HikariCP的全局参数和每个数据库的独立参数。
 
 ```yaml
 spring:
@@ -58,3 +79,9 @@ spring:
             idle-timeout:
 #           ......
 ```
+
+# 核心源码
+
+https://github.com/baomidou/dynamic-datasource-spring-boot-starter/blob/master/src/main/java/com/baomidou/dynamic/datasource/creator/HikariDataSourceCreator.java
+
+https://github.com/baomidou/dynamic-datasource-spring-boot-starter/blob/master/src/main/java/com/baomidou/dynamic/datasource/spring/boot/autoconfigure/hikari/HikariCpConfig.java

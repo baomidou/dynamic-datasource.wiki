@@ -2,7 +2,7 @@
 
 Quartz常常需要独立运行在主业务数据库外,在springboot场景中可以以下面方式运行。
 
-1. 引用quartz-starter。
+1. 项目引用 `quartz-starter` 。
 
 ```xml
         <dependency>

@@ -1,7 +1,17 @@
+# 前言
+
+MybatisPlus官方Github https://github.com/baomidou/mybatis-plus 。
+
+最新版本 
+<a href="http://mvnrepository.com/artifact/com.baomidou/mybatis-plus" target="_blank">
+    <img src="https://img.shields.io/maven-central/v/com.baomidou/mybatis-plus.svg" >
+</a>
 只要引入了mybatisPlus相关jar包，项目自动集成，兼容mybatisPlus 2.x和3.x的版本。
 
-[多数据源与mybatis-Plus2集成示例工程](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples/dynamic-mybatisplus2-sample)
-[多数据源与mybatis-Plus3集成示例工程](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples/dynamic-mybatisplus3-sample)
+[多数据源与mybatis-Plus2集成示例工程](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples/mybatisplus2-sample)
+[多数据源与mybatis-Plus3集成示例工程](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples/mybatisplus3-sample)
+
+# 使用方法
 
 1. 项目引入 `mybatis-Plus` 依赖。
 
@@ -9,7 +19,7 @@
 <dependency>
     <groupId>com.baomidou</groupId>
     <artifactId>mybatis-plus-boot-starter</artifactId>
-    <version>3.3.1</version>
+    <version>3.4.0</version>
 </dependency>
 ```
 
@@ -43,3 +53,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
 > 为什么要单独拿出来说和mybatisPlus的集成？
 因为网上实现或者自己写的，都不能在mybatsPlus下工作，因为有层代理。
+
+
+# 核心源码
+
+https://github.com/baomidou/dynamic-datasource-spring-boot-starter/blob/master/src/main/java/com/baomidou/dynamic/datasource/support/DataSourceClassResolver.java

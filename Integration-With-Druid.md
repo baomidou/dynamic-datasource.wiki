@@ -1,12 +1,13 @@
 # 前言
-Druid官方仓库 https://github.com/alibaba/druid
+
+Druid官方Github https://github.com/alibaba/druid 。
 
 最新版本 
 <a href="http://mvnrepository.com/artifact/com.alibaba/druid" target="_blank">
     <img src="https://img.shields.io/maven-central/v/com.alibaba/druid.svg" >
 </a>
 
-springBoot2.0开始默认使用HikariCP，但国内Druid的使用人群非常庞大，本项目能简单快速高效完成对其的集成。
+SpringBoot2.0开始默认使用HikariCP，但国内Druid的使用人群非常庞大，本项目能简单快速高效完成对其的集成。
 
 **注意** ：
 
