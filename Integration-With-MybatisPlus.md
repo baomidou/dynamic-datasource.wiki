@@ -1,13 +1,10 @@
 # 前言
 
-1. MybatisPlus官方Github https://github.com/baomidou/mybatis-plus 。
+- MybatisPlus官方Github https://github.com/baomidou/mybatis-plus 。
 
-2. 最新版本 
-<a href="http://mvnrepository.com/artifact/com.baomidou/mybatis-plus" target="_blank">
-    <img src="https://img.shields.io/maven-central/v/com.baomidou/mybatis-plus.svg" >
-</a>
+- MybatisPlus最新版本 <a href="http://mvnrepository.com/artifact/com.baomidou/mybatis-plus" target="_blank"><img src="https://img.shields.io/maven-central/v/com.baomidou/mybatis-plus.svg" ></a> 。
 
-3. 官方文档 https://mybatis.plus/
+- MybatisPlus官方文档 https://mybatis.plus/ 。
 
 只要引入了mybatisPlus相关jar包，项目自动集成，兼容mybatisPlus 2.x和3.x的版本，并不需要额外配置。
 
@@ -36,7 +33,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @DS("oracle")  //如果想某个方法特殊处理，请自己用一个方法包裹然后注解在该方法上。
     publid void addUser(User user){
-        //todo something
+        //do something
         baseMapper.insert(user);
     }
 }
@@ -54,10 +51,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
 2. 写自己的service方法,调用baseMapper的方法. 如上面的`addUser`方法。
 
+# 核心源码
+
 > 为什么要单独拿出来说和mybatisPlus的集成？
 因为网上实现或者自己写的，都不能在mybatsPlus下工作，因为有层代理。
-
-
-# 核心源码
 
 https://github.com/baomidou/dynamic-datasource-spring-boot-starter/blob/master/src/main/java/com/baomidou/dynamic/datasource/support/DataSourceClassResolver.java
