@@ -1,13 +1,10 @@
 # 前言
 
-p6spy官方Github https://github.com/p6spy/p6spy 。
+p6spy 官方Github： https://github.com/p6spy/p6spy 。
+
+p6spy 最新版本： <a href="http://mvnrepository.com/artifact/p6spy/p6spy" target="_blank"><img src="https://img.shields.io/maven-central/v/p6spy/p6spy.svg" ></a>
 
 p6sy大部分人最常用的功能就是格式化你的sql语句。
-
-最新版本 
-<a href="http://mvnrepository.com/artifact/p6spy/p6spy" target="_blank">
-    <img src="https://img.shields.io/maven-central/v/p6spy/p6spy.svg" >
-</a>
 
 ```shell
 # 如在使用mybatis的过程中，原生输出的语句是带?号的。在需要复制到其他地方执行看效果的时候很不方便。

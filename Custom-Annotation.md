@@ -1,4 +1,12 @@
+# 前言
+
+如果觉得默认的DS注解难看，或者自己就固定几个数据源想自己命名等需求。
+
 从3.2.0版本开始支持自定义注解。
+
+# 使用方法
+
+1. 需要自己定义一个注解并继承自DS。
 
 ```java
 import com.baomidou.dynamic.datasource.annotation.DS;
@@ -13,4 +21,16 @@ public @interface Slave {
 }
 ```
 
-如上则可定义一个指定切换到slave库的注解，以后只需要在需要切换到slave库的方法和类上加``@Slave``即可
+2. 注解在需要切换数据源的方法上。
+
+```java
+
+@Service
+public class UserServiceImpl implements UserService {
+
+    @Slave
+    public List selectAll() {
+      return  jdbcTemplate.queryForList("select * from user");
+    }
+}
+```

@@ -1,12 +1,12 @@
 # 简介
 
-此工程为多数据源集成druid+seata+mybatisPlus的版本。
+seata 官方Github地址: https://github.com/seata/seata 。
 
-seata 官方Github地址: https://github.com/seata/seata
+seata 最新版本： <a href="http://mvnrepository.com/artifact/io.seata/seata-all" target="_blank"><img src="https://img.shields.io/maven-central/v/io.seata/seata-all.svg" ></a> 。
 
-seata 官方Github文档: https://seata.io/zh-cn/docs/overview/what-is-seata.html
+seata 官方文档: https://seata.io/zh-cn/docs/overview/what-is-seata.html 。
 
-seata 官方Github示例地址: https://github.com/seata/seata-samples
+seata 官方Github示例地址: https://github.com/seata/seata-samples 。
 
 题外话：一般需要分布式事务的场景大多数都是微服务化，个人并不建议在单体项目引入多数据源+分布式事务，有能力尽早拆开，可为过度方案。
 
@@ -24,6 +24,8 @@ seata:
 ```
 
 # 案例
+
+此工程为多数据源集成druid+seata+mybatisPlus的版本。
 
 ## 介绍
 
