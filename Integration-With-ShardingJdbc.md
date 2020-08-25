@@ -1,3 +1,51 @@
+# 前言
+
+shardingsphere 官方Github地址: https://github.com/apache/shardingsphere 。
+
+shardingsphere 最新版本： <a href="http://mvnrepository.com/artifact/org.apache.shardingsphere/sharding-jdbc-spring-boot-starter" target="_blank">
+<img src="https://img.shields.io/maven-central/v/org.apache.shardingsphere/sharding-jdbc-spring-boot-starter.svg" ></a> 。
+
+shardingsphere 官方文档: https://shardingsphere.apache.org/ 。
+
+shardingsphere 官方Github示例地址: https://github.com/apache/shardingsphere/tree/master/examples 。
+
+---
+
+多数据源与shardingsphere集成的场景：部分表比较大需要分表由shardingsphere完成，同时又有多库的需求。
+
+完整示例项目： https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples/sharding-jdbc-sample 。
+
+# 使用方法
+
+1. 项目引入 `shardingsphere` 依赖。
+
+```xml
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>sharding-jdbc-spring-boot-starter</artifactId>
+            <version>${sharding-sphere.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.google.guava</groupId>
+                    <artifactId>guava</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>sharding-jdbc-spring-namespace</artifactId>
+            <version>${sharding-sphere.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.google.guava</groupId>
+                    <artifactId>guava</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+```
+
+2. 分别配置shardingjdbc和多数据源。
+
 ```yml
 spring:
   # shardingjdbc 配置
@@ -55,6 +103,8 @@ spring:
           driver-class-name: org.h2.Driver
           schema: db/schema.sql
 ```
+
+3. 通过自定义DynamicDataSourceProvider完成与shardingsphere的集成。
 
 ```java
 @Configuration

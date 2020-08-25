@@ -1,16 +1,18 @@
 # 前言
 
-- Quartz官方Github https://github.com/quartz-scheduler/quartz 。
+Quartz官方Github： https://github.com/quartz-scheduler/quartz 。
 
-- Quartz最新版本 <a href="http://mvnrepository.com/artifact/org.quartz-scheduler/quartz" target="_blank"><img src="https://img.shields.io/maven-central/v/org.quartz-scheduler/quartz.svg" ></a> 。
+Quartz最新版本： <a href="http://mvnrepository.com/artifact/org.quartz-scheduler/quartz" target="_blank"><img src="https://img.shields.io/maven-central/v/org.quartz-scheduler/quartz.svg" ></a> 。
 
-- Quartz官方文档 http://www.quartz-scheduler.org/ 。
+Quartz官方文档： http://www.quartz-scheduler.org/ 。
 
-Quartz是一个定时任务框架，常常用于解决分布式系统下的定时任务协调问题。
+Quartz是一个定时任务框架，常常用于解决分布式系统下的定时任务协调问题。
 
-Quartz常常需要独立运行在主业务数据库外,在springboot场景中可以以下面方式运行。
+---
 
-示例项目，可直接运行 https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples/quartz-sample 。
+Quartz常常需要独立运行在主业务数据库外,在springboot场景中可以以下面方式运行。
+
+完整示例项目： https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples/quartz-sample 。
 
 # 使用方法
 

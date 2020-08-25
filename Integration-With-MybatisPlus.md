@@ -2,7 +2,8 @@
 
 MybatisPlus 官方Github： https://github.com/baomidou/mybatis-plus 。
 
-MybatisPlus 最新版本： <a href="http://mvnrepository.com/artifact/com.baomidou/mybatis-plus" target="_blank"><img src="https://img.shields.io/maven-central/v/com.baomidou/mybatis-plus.svg" ></a> 。
+MybatisPlus 最新版本： <a href="http://mvnrepository.com/artifact/com.baomidou/mybatis-plus" target="_blank">
+<img src="https://img.shields.io/maven-central/v/com.baomidou/mybatis-plus.svg" ></a> 。
 
 MybatisPlus官方文档： https://mybatis.plus/ 。
 

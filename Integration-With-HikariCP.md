@@ -2,7 +2,8 @@
 
 HikariCP 官方Github： https://github.com/brettwooldridge/HikariCP 。
 
-HikariCP 最新版本 <a href="http://mvnrepository.com/artifact/com.zaxxer/HikariCP" target="_blank"><img src="https://img.shields.io/maven-central/v/com.zaxxer/HikariCP.svg" ></a>
+HikariCP 最新版本 <a href="http://mvnrepository.com/artifact/com.zaxxer/HikariCP" target="_blank">
+<img src="https://img.shields.io/maven-central/v/com.zaxxer/HikariCP.svg" ></a>
 
 # 使用方法
 

@@ -2,7 +2,8 @@
 
 p6spy 官方Github： https://github.com/p6spy/p6spy 。
 
-p6spy 最新版本： <a href="http://mvnrepository.com/artifact/p6spy/p6spy" target="_blank"><img src="https://img.shields.io/maven-central/v/p6spy/p6spy.svg" ></a>
+p6spy 最新版本： <a href="http://mvnrepository.com/artifact/p6spy/p6spy" target="_blank">
+<img src="https://img.shields.io/maven-central/v/p6spy/p6spy.svg" ></a>
 
 p6sy大部分人最常用的功能就是格式化你的sql语句。
 

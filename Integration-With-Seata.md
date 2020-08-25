@@ -1,14 +1,15 @@
-# 简介
+# 前言
 
 seata 官方Github地址: https://github.com/seata/seata 。
 
-seata 最新版本： <a href="http://mvnrepository.com/artifact/io.seata/seata-all" target="_blank"><img src="https://img.shields.io/maven-central/v/io.seata/seata-all.svg" ></a> 。
+seata 最新版本： <a href="http://mvnrepository.com/artifact/io.seata/seata-all" target="_blank">
+<img src="https://img.shields.io/maven-central/v/io.seata/seata-all.svg" ></a> 。
 
 seata 官方文档: https://seata.io/zh-cn/docs/overview/what-is-seata.html 。
 
 seata 官方Github示例地址: https://github.com/seata/seata-samples 。
 
-题外话：一般需要分布式事务的场景大多数都是微服务化，个人并不建议在单体项目引入多数据源+分布式事务，有能力尽早拆开，可为过度方案。
+PS：一般需要分布式事务的场景大多数都是微服务化，个人并不建议在单体项目引入多数据源+分布式事务，有能力尽早拆开，可为过度方案。
 
 # 注意事项
 
@@ -73,9 +74,7 @@ CREATE DATABASE IF NOT EXIST seata-account;
 
 1. 搭建一个基础的springboot maven项目。
 
-https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples
-
-此工程下的`seata-sample` 已所有都配置完毕，在上面的环境准备中如已都配置完毕即可直接执行测试。
+参考 https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples
 
 2. 引入相关依赖，seata+druid+mybatisPlus+dynamic-datasource+mysql+lombok。
 
@@ -134,15 +133,12 @@ seata:
   enabled: true
   application-id: applicationName
   tx-service-group: my_test_tx_group
-  #一定要是false
-  enable-auto-data-source-proxy: false
+  enable-auto-data-source-proxy: false   #一定要是false
   service:
     vgroup-mapping:
-      #key与上面的tx-service-group的值对应
-      my_test_tx_group: default
+      my_test_tx_group: default  #key与上面的tx-service-group的值对应
     grouplist:
-      #seata-server地址仅file注册中心需要
-      default: 39.108.158.138:8091
+      default: 39.108.158.138:8091 #seata-server地址仅file注册中心需要
   config:
     type: file
   registry:

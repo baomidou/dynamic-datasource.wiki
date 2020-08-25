@@ -2,7 +2,8 @@
 
 Druid 官方Github： https://github.com/alibaba/druid 。
 
-Druid 最新版本： <a href="http://mvnrepository.com/artifact/com.alibaba/druid" target="_blank"><img src="https://img.shields.io/maven-central/v/com.alibaba/druid.svg" ></a> 。
+Druid 最新版本： <a href="http://mvnrepository.com/artifact/com.alibaba/druid" target="_blank">
+<img src="https://img.shields.io/maven-central/v/com.alibaba/druid.svg" ></a> 。
 
 Druid 官方文档： https://github.com/alibaba/druid/wiki/%E9%A6%96%E9%A1%B5 。
 
