@@ -11,14 +11,14 @@
 
 ## 进阶使用
 
-* [自定义注解](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Custom-Annotation)
-* [自定义数据库来源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Custom-DataSource-Provider)
-* [添加移除数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Manual-Add-Remove-DataSource)
-* [手动解析数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Manual-Analysis-DataSource)
+* [自定义注解](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/customize-Annotation)
 * [敏感字段加密](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/ENCODE)
 * [启动初始化表和数据](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Init-Database)
+* [自定义数据库来源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/customize-DataSource-Provider)
+* [手动添加移除数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Manual-Add-Remove-DataSource)
+* [手动解析数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Manual-Analysis-DataSource)
 * [动态参数解析数据源](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Dynamic-Analysis-DataSource)
-* [高级读写分离](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Read-Write-Separation)
+* [读写分离插件](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Read-Write-Separation)
 
 ## 交流
 
