@@ -34,7 +34,7 @@ seata:
 
 参考复制seata-samples下的相关工程  感谢HelloWoodes。
 
-https://github.com/baomidou/dynamic-datasource-spring-boot-starter/tree/master/samples
+https://gitee.com/baomidou/dynamic-datasource-samples
 
 此工程下的`seata-sample` 已所有都配置和环境都准备完毕，直接执行测试。
 
