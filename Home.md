@@ -1,14 +1,12 @@
 欢迎加入QQ群 **1132021421** 咨询更多问题。
 
-再次申明：
-
 1. 本组件**不支持原生Spring事务**。
 
 2. 支持集成seata的分布式事务，详情查看右侧文档和对应的示例项目。
 
-所有示例项目 https://gitee.com/baomidou/dynamic-datasource-samples
+3. 所有示例项目 https://gitee.com/baomidou/dynamic-datasource-samples
 
-- [常见问题点这里](FAQ)
+4. [常见问题点这里](FAQ)
 
 ---
 
