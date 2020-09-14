@@ -6,9 +6,9 @@
 
 # 使用方法
 
-1. 需要自己定义一个注解并继承自DS。
+下面我们自定义一个产品库的注解，方便我们后面程序的使用。
 
-如自定义一个产品库的注解。
+1. 需要自己定义一个注解并继承自DS。
 
 ```java
 import com.baomidou.dynamic.datasource.annotation.DS;
