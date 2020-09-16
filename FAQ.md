@@ -4,14 +4,7 @@
 
 原因： spring开启事务后会维护一个ConnectionHolder，保证在整个事务下，都是用同一个数据库连接。
 
-本程序是基于aop来实现的多数据源的切换，市面暂无成熟可靠的支持原生spring事务的方案，如果有请联系我或这届贡献代码或进群与我探讨。
-
-**解决方案：**
-
-1. 如果你只有几个数据源且需要强一致的数据源，请自行查阅资料 **多数据源事务** 进行手动配置。
-
-2. 推荐使用集成seata的分布式事务方案，详细示例及文档，示例项目是seata1.3.0。
-https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Integration-With-Seata
+更多事务问题查看事务专栏 https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Transation-Questions 。
 
 ### 2.内部调用导致切换数据源失败。
 
@@ -40,7 +33,7 @@ public UserService {
 
 1. 通常有test2（）提到另外一个service,单独调用。
 
-2. 注册自己再进行调用。（如下）
+2. 注入自己再进行调用。
 
 ```java
 public UserService {
@@ -61,11 +54,14 @@ prvate UserService userService;
 
 ```
 
-### 3.shiro 引起的AOP失效
+### 3.shiro 引起的AOP失效。
+
 在shiro框架中(UserRealm)使用@Autowire 注入的类, 缓存注解和事务注解都失效。  
+
 ```
 @Component
 public class UserRealm extends AuthorizingRealm {
+
     @Lazy
     @Autowired
     private IUserService userService;
@@ -74,13 +70,15 @@ public class UserRealm extends AuthorizingRealm {
 ```
 
 解决方法:  
-1.在Shiro框架中注入Bean时, 不使用@Autowire, 使用ApplicationContextRegister.getBean()方法,手动注入bean. 保证该方法只有在程序完全启动运行时,才被注入  
-2.使用@Autowire+@Lazy注解,设置注入到Shiro框架的Bean延时加载(即在第一次使用的时候加载)
+1.在Shiro框架中注入Bean时, 不使用@Autowire, 使用ApplicationContextRegister.getBean()方法,手动注入bean. 保证该方法只有在程序完全启动运行时,才被注入。
+2.使用@Autowire+@Lazy注解,设置注入到Shiro框架的Bean延时加载(即在第一次使用的时候加载)。
 
 失败原因:  
-在spring初始化bean的阶段中,大致上分为三段: BeanFactoryPostProcessor -> BeanPostProcessor -> Bean   
-这三种都是单例bean. 只不过会按照这个优先级进行初始化, shiro引起AOP失效的原因: ShiroFilterFactoryBean 是一个 BeanPostProcessor ,  
-比普通的单例Bean都优先加载, 所以他依赖注入的bean都无法正确的进行切面  
+在spring初始化bean的阶段中,大致上分为三段: BeanFactoryPostProcessor -> BeanPostProcessor -> Bean
+   
+这三种都是单例bean. 只不过会按照这个优先级进行初始化, shiro引起AOP失效的原因: 
+
+ShiroFilterFactoryBean 是一个 BeanPostProcessor ,  比普通的单例Bean都优先加载, 所以他依赖注入的bean都无法正确的进行切面。
 
 ShiroFilterFactoryBean 实际的依赖情况:  
 ShiroFilterFactoryBean ->  SecurityManager -> UserRealm -> IUserService
@@ -90,7 +88,8 @@ IUserService-> MenuService -> RoleService
 
 *** 
 
-# 初始化失效
+### 4.初始化失效。
+
 初始化包括: @PostConstruct 注解, InitializingBean接口, 自定义init-method
 
 ```java
@@ -107,10 +106,12 @@ public class MyConfiguration {
 }
 ```
 
-解决方法：监听容器启动完成事件, 在容器完成后做初始化
+解决方法：监听容器启动完成事件, 在容器完成后做初始化。
+
 ```java
 @Component
 public class MyConfiguration {
+
     @DS("slave")
     @EventListener
     public void onApplicationEvent(ContextRefreshedEvent event) {
@@ -121,10 +122,10 @@ public class MyConfiguration {
 ```
 
 有兴趣的朋友可以查看spring源码的这个方法 : `org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory#initializeBean(java.lang.String, java.lang.Object, org.springframework.beans.factory.support.RootBeanDefinition)`  
-在初始化完成后, bean 进入增强阶段, 所以这个阶段的任何AOP都是无效的
+
+在初始化完成后, bean 进入增强阶段, 所以这个阶段的任何AOP都是无效的。
 
 ***
-
 
 # dbType not support
 
