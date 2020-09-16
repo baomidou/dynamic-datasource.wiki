@@ -23,6 +23,7 @@
 ## 交流
 
 * [常见问题](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/FAQ)
+* [事务专栏](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Transation-Questions)
 * [Submit an Issue](https://github.com/baomidou/dynamic-datasource-spring-boot-starter/issues/new)
 * [Open a Pull Request](https://github.com/baomidou/dynamic-datasource-spring-boot-starte/compare)
 
