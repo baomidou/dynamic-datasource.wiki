@@ -35,25 +35,6 @@ public UserService {
 
 2. 注入自己再进行调用。
 
-```java
-public UserService {
-
-prvate UserService userService;
-
-    @DS("first")
-    public void test1() {
-        // do something
-         userService.test2();
-    }
-
-    @DS("second")
-    public void test2() {
-        // do something
-    }
-}
-
-```
-
 ### 3.shiro 引起的AOP失效。
 
 在shiro框架中(UserRealm)使用@Autowire 注入的类, 缓存注解和事务注解都失效。  
@@ -73,19 +54,6 @@ public class UserRealm extends AuthorizingRealm {
 1.在Shiro框架中注入Bean时, 不使用@Autowire, 使用ApplicationContextRegister.getBean()方法,手动注入bean。
 
 2.使用@Autowire+@Lazy注解,设置注入到Shiro框架的Bean延时加载(推荐)。
-
-失败原因:  
-在spring初始化bean的阶段中,大致上分为三段: BeanFactoryPostProcessor -> BeanPostProcessor -> Bean
-   
-这三种都是单例bean. 只不过会按照这个优先级进行初始化, shiro引起AOP失效的原因: 
-
-ShiroFilterFactoryBean 是一个 BeanPostProcessor ,  比普通的单例Bean都优先加载, 所以他依赖注入的bean都无法正确的进行切面。
-
-ShiroFilterFactoryBean 实际的依赖情况:  
-ShiroFilterFactoryBean ->  SecurityManager -> UserRealm -> IUserService
-
-IUserService依赖的其他 service 也会失效
-IUserService-> MenuService -> RoleService 
 
 ---
 
@@ -145,3 +113,19 @@ spring.datasource.useGlobalDataSourceStat=true
 https://gitee.com/baomidou/dynamic-datasource-spring-boot-starter/issues/I1NLER
 
 https://juejin.im/post/5f0bf9935188252e703ac64d
+
+# 扩展阅读
+
+## shiro失效原因
+
+在spring初始化bean的阶段中,大致上分为三段: BeanFactoryPostProcessor -> BeanPostProcessor -> Bean
+   
+这三种都是单例bean. 只不过会按照这个优先级进行初始化, shiro引起AOP失效的原因: 
+
+ShiroFilterFactoryBean 是一个 BeanPostProcessor ,  比普通的单例Bean都优先加载, 所以他依赖注入的bean都无法正确的进行切面。
+
+ShiroFilterFactoryBean 实际的依赖情况:  
+ShiroFilterFactoryBean ->  SecurityManager -> UserRealm -> IUserService
+
+IUserService依赖的其他 service 也会失效
+IUserService-> MenuService -> RoleService 
