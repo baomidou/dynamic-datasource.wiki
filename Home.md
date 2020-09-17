@@ -8,8 +8,6 @@
 
 4. [点击查看常见问题](FAQ) 。
 
-打个小广告，接私活打下手。 有好的优质的私活项目请进群联系我。代码质量高，快，价钱也不高。（成都优先）
-
 ---
 
 [![Stargazers over time](https://starchart.cc/baomidou/dynamic-datasource-spring-boot-starter.svg)](https://starchart.cc/baomidou/dynamic-datasource-spring-boot-starter)
