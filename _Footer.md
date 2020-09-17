@@ -1,1 +1,1 @@
-Thanks to everyone who loves open source!
+广告：接私活打下手。有好的优质的私活项目请进群联系我。代码质量高，快，价钱也不高。（成都优先）
