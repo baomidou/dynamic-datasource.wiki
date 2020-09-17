@@ -55,8 +55,6 @@ public class UserRealm extends AuthorizingRealm {
 
 2.使用@Autowire+@Lazy注解,设置注入到Shiro框架的Bean延时加载(推荐)。
 
----
-
 ### 4.初始化失效。
 
 初始化包括: @PostConstruct 注解, InitializingBean接口, 自定义init-method
@@ -90,29 +88,19 @@ public class MyConfiguration {
 }
 ```
 
-有兴趣的朋友可以查看spring源码的这个方法 : `org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory#initializeBean(java.lang.String, java.lang.Object, org.springframework.beans.factory.support.RootBeanDefinition)`  
+相关spring源码 : `org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory#initializeBean
 
 在初始化完成后, bean 进入增强阶段, 所以这个阶段的任何AOP都是无效的。
 
+### 4.druid版本过低。
+
+请升级druid1.2.22及以上版本，这个版本修复了在高并发下偶发的切换失效问题。
+
+### 5.使用了@Async或者java8的ParallelStream并行流之类方法。
+
+这种情况都是新开了线程去处理，不受当前线程管控了。 可以在新开的方法上加对应的DS注解解决。
+
 ---
-
-# dbType not support
-
-```properties
-# 打开PSCache，并且指定每个连接上PSCache的大小（防火墙这一块一定不能开，sqlite不支持，会导致奇怪的异常）
-spring.datasource.poolPreparedStatements=true
-spring.datasource.maxPoolPreparedStatementPerConnectionSize=20
-# 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙去掉
-spring.datasource.filters=stat,log4j
-# 通过connectProperties属性来打开mergeSql功能；慢SQL记录
-spring.datasource.connectionProperties=druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
-# 合并多个DruidDataSource的监控数据
-spring.datasource.useGlobalDataSourceStat=true
-```
-
-https://gitee.com/baomidou/dynamic-datasource-spring-boot-starter/issues/I1NLER
-
-https://juejin.im/post/5f0bf9935188252e703ac64d
 
 # 扩展阅读
 
