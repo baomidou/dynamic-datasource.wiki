@@ -10,7 +10,9 @@
 
 1. 注入DataSource，在使用的时候强行转换成DynamicRoutingDataSource。 （其实也可以直接注入DynamicRoutingDataSource)
 
-2. 注入通用`DataSourceCreator`来解析数据源，或者精确的creator来如`DruidDataSourceCreator`解析或者自行解析。 可参考手动解析数据源章节。
+2. 注入通用`DataSourceCreator`来解析数据源，或者精确的creator来如`DruidDataSourceCreator`解析或者自行解析。 
+
+可参考手动解析数据源章节,https://github.com/baomidou/dynamic-datasource-spring-boot-starter/wiki/Manual-Create-DataSource 。
 
 3. 调用动态数据源的相关方法`getCurrentDataSources` 获取当前所有数据源，`addDataSource` 添加数据源，`removeDataSource` 删除数据源。
 
