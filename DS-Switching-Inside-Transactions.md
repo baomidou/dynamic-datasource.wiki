@@ -127,5 +127,5 @@ new DataSourceTransactionManager(starrocks) // pass as the step's transaction ma
 
 ## 相关文档 / Further reading
 
-- 官方文档 / Official docs: [中文](https://baomidou.gitee.io/dynamic-datasource-doc/) | [English](https://dynamic-datasource.github.io/dynamic-datasource-doc/en)
+- Wiki 首页 / Wiki home: [中文](Home) | [English](Home-English)
 - Issue 讨论 / Issue discussion: [#773](https://github.com/baomidou/dynamic-datasource/issues/773)
